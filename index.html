@@ -30,6 +30,8 @@ a.card:focus-visible{outline:4px solid #fff}
 </ul>
 </main>
 <script>
+// Remove any stale copy of this page that the root (Qibla) worker may have cached.
+if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.open(k).then(function(c){c.keys().then(function(rs){rs.forEach(function(r){var p=new URL(r.url).pathname;if(p==='/projects/'||p==='/projects'||p==='/projects/index.html')c.delete(r)})})})})}).catch(function(){})}
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})})}
 </script>
 </body>
