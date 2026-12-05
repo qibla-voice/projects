@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>مشاريعي: تطبيقات بالصوت للمكفوفين</title>
+<meta name="description" content="قائمة بتطبيقات الويب بالصوت للمكفوفين وضعاف البصر: تحديد القبلة وتحديد الاتجاه.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:system-ui,"Noto Naskh Arabic",Arial,sans-serif}
+body{min-height:100vh;padding:16px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:1.7rem;margin:0;text-align:center}
+p.intro{margin:0;text-align:center;font-size:1.15rem;color:#ddd}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+a.card{display:block;min-height:110px;border-radius:20px;background:#5a0f24;color:#f5c542;text-decoration:none;padding:18px;text-align:center}
+a.card .t{display:block;font-size:1.9rem;font-weight:bold}
+a.card .d{display:block;font-size:1.1rem;color:#fff;margin-top:8px}
+a.card:focus-visible{outline:4px solid #fff}
+</style>
+</head>
+<body>
+<main>
+<h1>مشاريعي</h1>
+<p class="intro">اختر التطبيق الذي تريد فتحه.</p>
+<ul aria-label="قائمة التطبيقات">
+<li><a class="card" href="https://qibla-voice.github.io/" aria-describedby="d1"><span class="t">تحديد القبلة</span><span class="d" id="d1">يفتح تطبيق تحديد اتجاه القبلة بالصوت، ويرشدك بالنطق والاهتزاز.</span></a></li>
+<li><a class="card" href="https://qibla-voice.github.io/compass/" aria-describedby="d2"><span class="t">تحديد الاتجاه</span><span class="d" id="d2">يفتح بوصلة تنطق الاتجاه الذي تواجهه: شمال، جنوب، شرق، غرب، والاتجاهات الفرعية.</span></a></li>
+</ul>
+</main>
+<script>
+if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})})}
+</script>
+</body>
+</html>
